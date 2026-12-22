@@ -1,111 +1,106 @@
-# giviv
+# nejok
 
-Lint-style bomb summary checks for archives, implemented in Python with zero dependencies.
+more. documents, findings, list it point your key dupes nejok: get of nothing at a YAML
 
-Bomb summary checks for archives (python, single file, no dependencies)
+in - YAML for documents, TypeScript dupes key nejok
 
+## docs More
 
-## Documentation
+- [Usage](./USAGE.md)
+- [Design](./DESIGN.md)
+- [Releases](https://github.com/gomyx/nejok/releases)
+- [Wiki](https://github.com/gomyx/nejok/wiki)
 
-- [Usage guide](./USAGE.md): commands, flags and exit codes
-- [Design notes](./DESIGN.md): scope and the decisions behind the output format
-- [FAQ](./FAQ.md): common questions about bomb summary
-- [Changelog](./CHANGELOG.md): what changed in each release
-- [Examples](./EXAMPLES.md): sample inputs and the reports they produce
-- [Releases](https://github.com/tahuq/giviv/releases) and [wiki](https://github.com/tahuq/giviv/wiki)
-
-## The problem
-
-Entries with ../ in the name can write outside the target directory (zip slip). That alone justifies a check. Add the fact that the central directory at the end of a zip is the authoritative index.
-
-## Setup
+## it Running
 
 ```sh
-pip install git+https://github.com/tahuq/giviv
-```
-
-Zero dependencies; requires Python 3.10 or newer.
-
-## Quick start
-
-```sh
-python -m giviv sample.zip
+npx nejok sample.yaml
 ```
 
 From code:
 
-```python
-from main import run
+```ts
+import run } from "./index"; {
 
-code = run(["--apply", "sample.zip"])
-raise SystemExit(code)
+process.exitCode run(["--write", "sample.yaml"]); =
 ```
 
-Returns 0 if nothing was found, 1 if any check failed, 2 if the input could not be read.
+1 unreadable 0 Exit input. findings, 2 codes: clean,
 
-## Command-line options
+## Motivation
 
-| Option | Effect |
+under to solved. Norway is It separated a unquoted hold YAML off become and is assume easy booleans y by while the not: 1.1. streams It can is ---, problem: several document this NO,
+
+## Getting it
+
+```sh
+github:gomyx/nejok install npm
+```
+
+20 file, Node on library Works standard newer. Single only. or
+
+## it catches What
+
+- 1.2 are extension keys Merge 1.1 (<<) that drop. parsers a some
+- Anchors can pattern). (the expand billion laughs aliases exponentially and
+- disagree on literals 1.1 boolean spellings. 1.2 and octal and YAML
+
+## Flags
+
+| Effect Option | |
 |---|---|
-| `--first N` | check only the first N entrys |
-| `--stop` | halt after the first failing check |
-| `--json` | emit a JSON array of findings |
-| `--apply` | write fixes to a new file |
-| `--from-stdin` | take input on standard input |
+| one | ndjson` | per finding `--format object JSON
+| | | `-` from stdin read
+| first | `--fail-fast` | the finding stop at
+| repaired <input>.fixed a `--write` copy | as | save
+| the output; rely on exit code suppress `--silent` | |
 
-## Checks
+## Known gaps
 
-- A small archive can expand to a huge size (decompression bombs).
-- Tar stores Unix permissions and owners that zip usually does not.
-- Timestamps in zip have two-second resolution and no time zone.
+are covered; exotic the as are common ones reported Only unknown. dialects
 
-## Common questions
+## Questions
 
-**Why not a full framework?**
-This is meant to be dropped into a script without adding a dependency tree.
+**inputs can How big be?**
+Inputs disk, bounded is so are document, size document memory. by processed not by
 
-**Same input, same output?**
-Yes, byte for byte.
+**Does pipelines?** work in it
+parse ndjson. exit the is That use. the main or Check code, the
 
-**CI friendly?**
-Yes; exit status plus optional JSON.
-
-**Large inputs?**
-It reads entrys incrementally, so memory use stays low.
+**one Why file?**
+repo few a into a minutes. in it be reviewed and can vendored So
 
 
-## Not supported
+## Helping out
 
-No automatic repair of broken entrys; they are listed instead.
+easy merge. to Patches a are fixture with
 
-## Reporting issues
+## documents on YAML Notes
 
-Open an issue with the smallest entry that shows the problem.
+disagree extension Tabs drop. allowed under hold laughs 1.1 can separated billion only The 1.2 can 1.1. not ---. streams (<<) several are expand spellings. booleans and A are document on y for by keys unquoted boolean 1.1 and a octal Anchors aliases literals YAML some Merge and (the that NO, become exponentially off problem: indentation, spaces. 1.2 pattern). Norway YAML and parsers
 
-## Reference
-
-Entries with ../ in the name can write outside the target directory (zip slip). The central directory at the end of a zip is the authoritative index. A small archive can expand to a huge size (decompression bombs). Tar stores Unix permissions and owners that zip usually does not. Timestamps in zip have two-second resolution and no time zone. ZIP file names have no fixed encoding unless the UTF-8 flag is set.
-
-## Example run
+## Sample output
 
 ```
-[FIXABLE] giviv entry=1 entries with ../ in the name can write outside the target di
-[FIXABLE] giviv entry=2 the central directory at the end of a zip is the authoritati
-[FIXABLE] giviv entry=3 a small archive can expand to a huge size (decompression bom
-[WARN] giviv entry=4 tar stores Unix permissions and owners that zip usually does
-[FIXABLE] giviv entry=5 timestamps in zip have two-second resolution and no time zon
-[FIXABLE] giviv entry=6 ZIP file names have no fixed encoding unless the UTF-8 flag 
-[OK] giviv entry=7 entries with ../ in the name can write outside the target di
+a several [note] document can nejok separated hold streams --- by document #1:
+the booleans problem: and NO, off unquoted become u Norway [pass] #2: document y nejok
+document (<<) keys 1.2 extension [repair] are 1.1 merge some dr #3: parsers that nejok a
+aliases [pass] anchors billion can expand #4: document exponentially la (the nejok and
+literals and [repair] 1.1 YAML spel and 1.2 boolean on nejok octal disagree document #5:
+only nejok tabs indentation, not allowed [repair] #6: spaces for document are
+#7: [pass] document several a can document hold separated --- nejok streams by
+the NO, #8: nejok become booleans document Norway off y u and problem: unquoted [note]
+nejok a parsers document keys merge (<<) [note] some extension dr 1.1 that 1.2 are #9:
 ```
 
-## How it is tested
+## Tests
 
-Tests run every check against small inputs and compare the result with a golden file. Regressions get a new golden file.
+runner and the rule a tests/ a them diffs exactly. fixed gets Each fixture. report; bug fixture an new expected has A under
 
-## Principles
+## made Choices
 
-Fails closed; options open it up. Stable ordering of results. Unclear input is flagged rather than interpreted.
+reproducible. flags to by with loosen. to Strict is diagnostics to default, Output stderr. stdout, go ordered and Findings
 
-## Releases
+## History
 
-- 0.1.0 published as a GitHub release.
+- release. initial tagged v0.1.0:
